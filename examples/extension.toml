@@ -1,0 +1,13 @@
+id = "basic-count"
+name = "Basic count"
+version = "1.0.0"
+author = "Unstring"
+description = "Count rows matching a condition."
+kind = "dialect_pack"
+enabled = true
+
+[[snippets]]
+dialect = "sql"
+trigger = "count_where"
+label = "Count matching rows"
+body = "SELECT COUNT(*) FROM table_name WHERE column_name = 1;"
