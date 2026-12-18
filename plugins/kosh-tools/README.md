@@ -24,3 +24,15 @@ The default command supplies no schema. To share metadata, configure a manual se
 The server runs locally without creating database connections. It cannot execute SQL or install packages. A successful syntax check gives no assurance of correct results, valid permissions or safe effects. Review any query before running it elsewhere.
 
 Disable or remove the plugin in the client to stop future launches. A manually configured server must be removed from the client's MCP settings separately.
+
+## Verify a packaged build
+
+The regular workspace tests run without Kosh. To test an actual build, use absolute paths to a trusted executable and the registry snapshot from the same desktop commit. Run from the plugins repository root.
+
+```sh
+KOSH_DESKTOP_BIN=/path/to/kosh \
+KOSH_REGISTRY_INDEX=/path/to/desktop/packaging/registry/index.json \
+cargo test --locked -p kosh-plugin-sdk --test editor_tools packaged_editor_tools -- --ignored --exact
+```
+
+The test launches the configured command with a temporary home and search path. It checks the handshake, tool declarations, registry entries, SQL syntax results, rejected requests and shutdown on EOF. It skips editor installation and requires no database.
