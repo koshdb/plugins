@@ -1,6 +1,6 @@
 # Kosh Tools
 
-Kosh Tools checks SQL syntax and lists database engines and registered packages using a local [Kosh](https://github.com/koshdb/kosh) executable. This preview requires Kosh 0.6.1 with standard input and output support. The 0.5.7 desktop cannot serve these requests.
+Kosh Tools checks SQL syntax and lists database engines and registered packages using a local [Kosh](https://github.com/koshdb/kosh) executable. The integration works with Kosh 0.6.1 and 0.6.2 through standard input and output.
 
 ## Install in an editor
 
@@ -27,7 +27,7 @@ Disable or remove the plugin in the client to stop future launches. A manually c
 
 ## Verify a packaged build
 
-The regular workspace tests run without Kosh. To test an actual build, use absolute paths to a trusted executable and the registry snapshot from the same desktop commit. Run from the plugins repository root.
+The regular workspace tests run without Kosh. To test an actual build, use absolute paths to a trusted executable and the registry snapshot from the same desktop commit. Set `KOSH_DESKTOP_VERSION` to the expected desktop version when it differs from the plugin version. Run from the plugins repository root.
 
 ```sh
 KOSH_DESKTOP_BIN=/path/to/kosh \

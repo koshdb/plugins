@@ -1,6 +1,6 @@
 # Kosh plugins
 
-[**Kosh Tools**](plugins/kosh-tools) connects an editor to the local Rust executable for offline SQL checks and package discovery. The [portable marketplace](.agents/plugins/marketplace.json) includes this integration for Kosh 0.6.1 preview builds.
+[**Kosh Tools**](plugins/kosh-tools) connects an editor to the local Rust executable for offline SQL checks and package discovery. The [portable marketplace](.agents/plugins/marketplace.json) includes this integration for Kosh 0.6.1 and 0.6.2.
 
 SQL Essentials adds three editable SQL snippets to [Kosh](https://github.com/koshdb/kosh). This workspace owns the [pack manifest](plugins/sql-essentials/extension.toml), the Rust [completion SDK](crates/kosh-plugin-sdk) and a standalone native provider for testing editor integrations. It builds without a database server or the desktop workspace.
 

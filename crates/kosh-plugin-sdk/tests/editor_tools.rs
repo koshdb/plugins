@@ -150,7 +150,7 @@ fn check_schema(list: Value) {
     }
 }
 
-fn check_session(mut input: ChildStdin, output: ChildStdout, plugin: &Value, entries: &[Value]) {
+fn check_session(mut input: ChildStdin, output: ChildStdout, version: &str, entries: &[Value]) {
     let mut output = BufReader::new(output).lines();
     // Read each reply while stdin is open. A server that only flushes on exit must fail.
     let mut id = 0;
@@ -177,10 +177,7 @@ fn check_session(mut input: ChildStdin, output: ChildStdout, plugin: &Value, ent
         }),
     );
     assert_eq!(init["protocolVersion"], "2025-11-25");
-    assert_eq!(
-        init["serverInfo"],
-        json!({"name":"kosh","version":plugin["version"]})
-    );
+    assert_eq!(init["serverInfo"], json!({"name":"kosh","version":version}));
     assert!(init["capabilities"]["tools"].is_object());
 
     check_schema(request("tools/list", json!({})));
@@ -240,6 +237,9 @@ fn check_session(mut input: ChildStdin, output: ChildStdout, plugin: &Value, ent
 #[ignore = "requires KOSH_DESKTOP_BIN and its KOSH_REGISTRY_INDEX"]
 fn packaged_editor_tools() {
     let plugin = editor_plugin();
+    let version = env::var("KOSH_DESKTOP_VERSION")
+        .unwrap_or_else(|_| plugin["version"].as_str().unwrap().to_owned());
+    semver::Version::parse(&version).expect("expected desktop version must be valid semver");
     let executable =
         env::var_os("KOSH_DESKTOP_BIN").expect("set KOSH_DESKTOP_BIN to a trusted Kosh executable");
     let index = env::var_os("KOSH_REGISTRY_INDEX")
@@ -255,7 +255,7 @@ fn packaged_editor_tools() {
     let input = child.stdin.take().unwrap();
     let output = child.stdout.take().unwrap();
     thread::scope(|scope| {
-        scope.spawn(|| check_session(input, output, &plugin, entries));
+        scope.spawn(|| check_session(input, output, &version, entries));
 
         let deadline = Instant::now() + Duration::from_secs(10);
         loop {
