@@ -1,6 +1,6 @@
 # Kosh Tools
 
-Kosh Tools checks SQL syntax and lists database engines and registered packages using a local [Kosh](https://github.com/koshdb/kosh) executable. The integration works with Kosh 0.6.1 and 0.6.2 through standard input and output.
+Kosh Tools checks SQL syntax and lists database engines and registered packages using a local [Kosh](https://github.com/koshdb/kosh) executable. The integration works with Kosh 0.6.1 through 0.6.3 through standard input and output.
 
 ## Install in an editor
 

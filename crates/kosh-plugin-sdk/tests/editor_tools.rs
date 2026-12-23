@@ -196,7 +196,14 @@ fn check_session(mut input: ChildStdin, output: ChildStdout, version: &str, entr
     };
     let response = call("list_drivers", json!({}), false);
     let drivers = response.as_array().unwrap();
-    assert_eq!(drivers.len(), 11);
+    let has_s3 = semver::Version::parse(version).unwrap() >= semver::Version::new(0, 6, 3);
+    assert_eq!(drivers.len(), if has_s3 { 12 } else { 11 });
+    assert_eq!(
+        drivers
+            .iter()
+            .any(|d| d["id"] == "s3" && d["included"] == false),
+        has_s3
+    );
     assert!(
         drivers
             .iter()
